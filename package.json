@@ -1,0 +1,49 @@
+{
+  "name": "arce-revente",
+  "version": "1.0.0",
+  "description": "Application ARCÉ Solutions pour la gestion de stock, ventes et métaux.",
+  "author": "ARCÉ Solutions",
+  "main": "main.js",
+
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+
+  "dependencies": {
+    "electron-updater": "^6.1.8"
+  },
+
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+
+  "build": {
+    "appId": "com.arce.revente",
+    "productName": "ARCÉ Revente",
+    "icon": "icon.ico",
+
+    "win": {
+      "target": ["nsis", "msi"],
+      "artifactName": "ArceRevente-${version}-Setup.${ext}"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ARCÉ Revente"
+    },
+
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "izno49-ops",
+        "repo": "Revente-app"
+      }
+    ]
+  }
+}

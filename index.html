@@ -1,0 +1,1678 @@
+<head>
+  <meta charset="UTF-8" />
+  <title>Revente bouteilles & extincteurs</title>
+
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-sidebar: #1f2d3d;
+      --bg-sidebar-hover: #2c3e50;
+      --bg-sidebar-active: #f67280;
+      --text-main: #1a1a1a;
+      --text-muted: #6b7280;
+      --accent: #355c7d;
+      --accent-soft: #e8efff;
+      --danger: #e53935;
+      --warning: #fb8c00;
+      --success: #43a047;
+      --border-soft: #e5e7eb;
+      --shadow-soft: 0 2px 8px rgba(0,0,0,0.06);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: var(--bg-sidebar);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 18px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .sidebar-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f67280, #355c7d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .sidebar-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .sidebar-subtitle {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      opacity: 0.9;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .nav-btn:hover {
+      background: var(--bg-sidebar-hover);
+      opacity: 1;
+    }
+    .nav-btn.active {
+      background: var(--bg-sidebar-active);
+      opacity: 1;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 11px;
+      opacity: 0.7;
+      padding-top: 20px;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .main-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .main-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* SECTIONS */
+    .section {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 16px 18px;
+    }
+    .card-title {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .card-value {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .card-extra {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* METAL CARDS */
+    .metal-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .metal-name {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .metal-value {
+      font-size: 18px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* TABLES */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+    }
+    th {
+      background: #eef1f5;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #333;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-secondary.danger {
+      background: #ffdddd;
+      color: #b71c1c;
+    }
+
+    /* FORMS */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    label {
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    input, select, textarea {
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      font-family: inherit;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .faq-toggle {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* FAB */
+    #fabAdd {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .photo-thumb {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      body { flex-direction: column; }
+      .main { padding: 16px; }
+      table { display: block; overflow-x: auto; }
+      #fabAdd { right: 14px; bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">R</div>
+      <div>
+        <div class="sidebar-title">Revente gaz & extincteurs</div>
+        <div class="sidebar-subtitle">Gestion complète</div>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <button class="nav-btn active" data-target="dashboard">📊 Tableau de bord</button>
+      <button class="nav-btn" data-target="stock">📦 Stock</button>
+      <button class="nav-btn" data-target="sales">🧾 Ventes</button>
+      <button class="nav-btn" data-target="history">📚 Historique</button>
+      <button class="nav-btn" data-target="metals">📉 Métaux</button>
+      <button class="nav-btn" data-target="settings">⚙️ Paramètres</button>
+      <button class="nav-btn" data-target="faq">❓ FAQ</button>
+    </div>
+
+    <div class="sidebar-footer">
+      Données locales + sauvegarde JSON
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="main-header">
+      <div>
+        <div class="main-title" id="mainTitle">Tableau de bord</div>
+        <div class="main-subtitle" id="mainSubtitle">Vue d’ensemble de ton activité</div>
+      </div>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Version locale
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">Stock bouteilles</div>
+          <div class="card-value" id="bottleCount">0</div>
+          <div class="card-extra">Valeur : <strong id="bottleValue">0,00 €</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Stock extincteurs</div>
+          <div class="card-value" id="extCount">0</div>
+          <div class="card-extra">Valeur : <strong id="extValue">0,00 €</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ventes du jour</div>
+          <div class="card-value" id="todaySales">0,00 €</div>
+          <div class="card-extra">Nombre : <strong id="todaySalesCount">0</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Total ventes</div>
+          <div class="card-value" id="totalSales">0,00 €</div>
+          <div class="card-extra">Nombre : <strong id="totalSalesCount">0</strong></div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;font-size:15px;">Cours des métaux</h3>
+      <div class="cards" id="metalsDashboard"></div>
+
+      <h3 style="margin-top:24px;font-size:15px;">Alertes</h3>
+      <div class="card">
+        <ul id="alertsList" style="margin:0;padding-left:18px;font-size:13px;"></ul>
+      </div>
+
+      <h3 style="margin-top:24px;font-size:15px;">Sauvegarde & export</h3>
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button class="btn-primary" id="btnSaveJson">💾 Sauvegarder (JSON)</button>
+        <input type="file" id="restoreInput" accept="application/json" style="display:none;">
+        <button class="btn-secondary" id="btnRestoreJson">📂 Restaurer (JSON)</button>
+        <button class="btn-secondary" id="btnExportStock">📤 Export stock (CSV)</button>
+        <button class="btn-secondary" id="btnExportSales">📤 Export ventes (CSV)</button>
+        <button class="btn-secondary" id="btnExportAll">📤 Export tout (CSV)</button>
+      </div>
+
+    </section>
+
+    <!-- STOCK -->
+    <section id="stock" class="section">
+
+      <div class="section-header">
+        <div>
+          <h2>Stock</h2>
+          <small>Gestion des articles</small>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <form id="stockForm">
+          <div class="form-grid">
+
+            <label>
+              Catégorie
+              <select id="itemCategory" required></select>
+            </label>
+
+            <label>
+              Type / Modèle
+              <input type="text" id="itemType" required>
+            </label>
+
+            <label>
+              Matière
+              <select id="itemMaterial">
+                <option value="">Non applicable</option>
+                <option value="acier">Acier</option>
+                <option value="alu">Aluminium</option>
+              </select>
+            </label>
+
+            <label>
+              État
+              <select id="itemCondition" required>
+                <option value="bon">Bon</option>
+                <option value="abime">Abîmé</option>
+                <option value="hs">HS</option>
+              </select>
+            </label>
+
+            <label>
+              Prix (€)
+              <input type="number" id="itemPrice" min="0" step="0.01" required>
+            </label>
+
+            <label>
+              Quantité
+              <input type="number" id="itemQuantity" min="1" required>
+            </label>
+
+            <label>
+              Note
+              <textarea id="itemNote" placeholder="Ex : bouteille rouillée, extincteur à vérifier…"></textarea>
+            </label>
+
+            <label>
+              Photo (optionnel)
+              <input type="file" id="itemPhoto" accept="image/*">
+            </label>
+
+          </div>
+
+          <button class="btn-primary" type="submit">➕ Ajouter</button>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="stockSearch" placeholder="Recherche avancée…">
+        <select id="stockFilterCategory"></select>
+        <select id="stockFilterCondition">
+          <option value="">Tous états</option>
+          <option value="bon">Bon</option>
+          <option value="abime">Abîmé</option>
+          <option value="hs">HS</option>
+        </select>
+        <select id="stockFilterLow">
+          <option value="">Tous niveaux</option>
+          <option value="low">Stock faible (≤3)</option>
+        </select>
+      </div>
+
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th data-sort="category">Catégorie</th>
+            <th data-sort="type">Type</th>
+            <th data-sort="material">Matière</th>
+            <th data-sort="condition">État</th>
+            <th data-sort="price">Prix</th>
+            <th data-sort="quantity">Qté</th>
+            <th>Note</th>
+            <th>Photo</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </section>
+
+    <!-- VENTES -->
+    <section id="sales" class="section">
+
+      <div class="section-header">
+        <div>
+          <h2>Ventes</h2>
+          <small>Enregistrer une vente</small>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <form id="saleForm">
+          <div class="form-grid">
+
+            <label>
+              Client
+              <input type="text" id="saleClient">
+            </label>
+
+            <label>
+              Article
+              <select id="saleItem" required></select>
+            </label>
+
+            <label>
+              Quantité
+              <input type="number" id="saleQuantity" min="1" required>
+            </label>
+
+            <label>
+              Prix unitaire (€)
+              <input type="number" id="salePrice" min="0" step="0.01" required>
+            </label>
+
+            <label>
+              Paiement
+              <select id="salePayment">
+                <option value="especes">Espèces</option>
+                <option value="virement">Virement</option>
+                <option value="cheque">Chèque</option>
+              </select>
+            </label>
+
+          </div>
+
+          <button class="btn-primary" type="submit">💾 Enregistrer</button>
+        </form>
+      </div>
+
+      <h3 style="font-size:15px;margin-bottom:8px;">Dernières ventes</h3>
+      <table id="salesTable">
+        <thead>
+          <tr>
+            <th data-sort="date">Date</th>
+            <th data-sort="client">Client</th>
+            <th data-sort="itemLabel">Article</th>
+            <th data-sort="quantity">Qté</th>
+            <th data-sort="unitPrice">PU</th>
+            <th data-sort="total">Total</th>
+            <th data-sort="payment">Paiement</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </section>
+
+    <!-- HISTORIQUE -->
+    <section id="history" class="section">
+
+      <div class="section-header">
+        <div>
+          <h2>Historique</h2>
+          <small>Toutes les ventes</small>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="toolbar">
+          <select id="historyDatePreset">
+            <option value="all">Toutes les dates</option>
+            <option value="today">Aujourd’hui</option>
+            <option value="week">Cette semaine</option>
+            <option value="month">Ce mois</option>
+            <option value="custom">Période personnalisée</option>
+          </select>
+          <input type="date" id="historyDateFrom">
+          <input type="date" id="historyDateTo">
+          <button class="btn-secondary" id="historyFilterBtn">Filtrer</button>
+        </div>
+        <p style="margin:0;font-size:13px;">
+          Total : <strong id="historyTotalSales">0,00 €</strong><br>
+          Nombre : <strong id="historyTotalSalesCount">0</strong>
+        </p>
+      </div>
+
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th data-sort="date">Date</th>
+            <th data-sort="client">Client</th>
+            <th data-sort="itemLabel">Article</th>
+            <th data-sort="category">Catégorie</th>
+            <th data-sort="quantity">Qté</th>
+            <th data-sort="total">Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </section>
+
+    <!-- METALS -->
+    <section id="metals" class="section">
+
+      <div class="section-header">
+        <div>
+          <h2>Métaux</h2>
+          <small>Gestion des cours des métaux</small>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="font-size:15px;margin-top:0;">Liste des métaux</h3>
+        <table id="metalsTable">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Prix €/kg</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px;margin-top:0;">Ajouter un métal</h3>
+
+        <div class="form-grid">
+          <label>
+            Nom du métal
+            <input type="text" id="newMetalName">
+          </label>
+
+          <label>
+            Prix €/kg
+            <input type="number" id="newMetalPrice" step="0.01" min="0">
+          </label>
+        </div>
+
+        <button class="btn-primary" id="btnAddMetal">➕ Ajouter</button>
+      </div>
+
+    </section>
+
+    <!-- PARAMÈTRES -->
+    <section id="settings" class="section">
+
+      <div class="section-header">
+        <div>
+          <h2>Paramètres</h2>
+          <small>Gestion des catégories & application</small>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="font-size:15px;margin-top:0;">Catégories existantes</h3>
+        <ul id="categoryList" style="padding-left:18px;font-size:14px;"></ul>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="font-size:15px;margin-top:0;">Ajouter une catégorie</h3>
+
+        <div class="form-grid">
+          <label>
+            Nom de la catégorie
+            <input type="text" id="newCategoryInput" placeholder="ex : bouteille_co2">
+          </label>
+        </div>
+
+        <button class="btn-primary" id="btnAddCategory">➕ Ajouter</button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px;margin-top:0;">Réinitialiser l’application</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">
+          Cette action supprime tout le stock, toutes les ventes et les catégories, puis remet les catégories par défaut.
+        </p>
+        <button class="btn-secondary danger" id="btnResetApp">🧨 Réinitialiser l’application</button>
+      </div>
+
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+
+      <div class="section-header">
+        <div>
+          <h2>FAQ</h2>
+          <small>Questions fréquentes</small>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment ajouter une catégorie ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Va dans <strong>Paramètres → Catégories</strong>, saisis un nom puis clique sur “Ajouter”.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment supprimer une catégorie ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Dans <strong>Paramètres → Catégories</strong>, clique sur “Supprimer” à côté de la catégorie (si elle n’est pas utilisée).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment renommer une catégorie ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Dans <strong>Paramètres → Catégories</strong>, clique sur “Renommer” à côté de la catégorie, saisis le nouveau nom et valide.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment corriger une erreur de stock ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Tu peux utiliser les boutons +1 / -1, le bouton “Modifier” pour changer les infos, ou “Suppr.” pour supprimer l’article.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment corriger une erreur de vente ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Tu peux supprimer une vente dans la liste ou l’historique : le stock est automatiquement réajusté.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment sauvegarder mes données ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Dans le <strong>Tableau de bord</strong>, clique sur “Sauvegarder (JSON)”.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment restaurer mes données ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Dans le <strong>Tableau de bord</strong>, clique sur “Restaurer (JSON)” et sélectionne ton fichier.
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FAB -->
+  <button id="fabAdd">+</button>
+<script>
+/* -----------------------------------------------------------
+   🔧 1. Données locales
+----------------------------------------------------------- */
+let stock = [];
+let sales = [];
+let categories = [];
+let metals = [];
+
+function loadData() {
+  try {
+    stock = JSON.parse(localStorage.getItem("rev_stock") || "[]");
+    sales = JSON.parse(localStorage.getItem("rev_sales") || "[]");
+    categories = JSON.parse(localStorage.getItem("rev_categories") || "[]");
+    metals = JSON.parse(localStorage.getItem("rev_metals") || "[]");
+
+    if (categories.length === 0) {
+      categories = ["bouteille", "extincteur"];
+    }
+
+    if (metals.length === 0) {
+      metals = [
+        { id: "steel", name: "Acier", price: 0.16 },
+        { id: "aluminum", name: "Aluminium", price: 1.51 }
+      ];
+    }
+
+    stock = stock.map(item => ({
+      note: "",
+      photo: "",
+      ...item
+    }));
+
+  } catch (e) {
+    console.error("Erreur chargement données", e);
+  }
+}
+
+function saveData() {
+  localStorage.setItem("rev_stock", JSON.stringify(stock));
+  localStorage.setItem("rev_sales", JSON.stringify(sales));
+  localStorage.setItem("rev_categories", JSON.stringify(categories));
+  localStorage.setItem("rev_metals", JSON.stringify(metals));
+}
+
+/* -----------------------------------------------------------
+   🔧 2. Navigation
+----------------------------------------------------------- */
+const navButtons = document.querySelectorAll(".nav-btn");
+const sections = document.querySelectorAll(".section");
+const mainTitle = document.getElementById("mainTitle");
+const mainSubtitle = document.getElementById("mainSubtitle");
+
+const sectionTitles = {
+  dashboard: { title: "Tableau de bord", subtitle: "Vue d’ensemble de ton activité" },
+  stock: { title: "Stock", subtitle: "Gestion des articles" },
+  sales: { title: "Ventes", subtitle: "Enregistrement des ventes" },
+  history: { title: "Historique", subtitle: "Toutes les ventes" },
+  metals: { title: "Métaux", subtitle: "Gestion des cours des métaux" },
+  settings: { title: "Paramètres", subtitle: "Gestion des catégories & application" },
+  faq: { title: "FAQ", subtitle: "Questions fréquentes" }
+};
+
+navButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    navButtons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const target = btn.getAttribute("data-target");
+    sections.forEach(sec => sec.classList.toggle("active", sec.id === target));
+
+    const info = sectionTitles[target];
+    mainTitle.textContent = info.title;
+    mainSubtitle.textContent = info.subtitle;
+
+    refreshUI();
+  });
+});
+
+/* -----------------------------------------------------------
+   🔧 3. FAQ
+----------------------------------------------------------- */
+document.querySelectorAll(".faq-item").forEach(item => {
+  item.addEventListener("click", () => {
+    const answer = item.querySelector(".faq-answer");
+    const toggle = item.querySelector(".faq-toggle");
+    const open = answer.style.display === "block";
+    answer.style.display = open ? "none" : "block";
+    toggle.textContent = open ? "+" : "−";
+  });
+});
+
+/* -----------------------------------------------------------
+   🔧 4. FAB → Stock
+----------------------------------------------------------- */
+document.getElementById("fabAdd").addEventListener("click", () => {
+  document.querySelector('.nav-btn[data-target="stock"]').click();
+  document.getElementById("itemType").focus();
+});
+
+/* -----------------------------------------------------------
+   🔧 5. Catégories
+----------------------------------------------------------- */
+function renderCategoryOptions() {
+  const select = document.getElementById("itemCategory");
+  const filter = document.getElementById("stockFilterCategory");
+
+  select.innerHTML = "";
+  filter.innerHTML = "";
+
+  const optAll = document.createElement("option");
+  optAll.value = "";
+  optAll.textContent = "Toutes catégories";
+  filter.appendChild(optAll);
+
+  categories.forEach(cat => {
+    const opt1 = document.createElement("option");
+    opt1.value = cat;
+    opt1.textContent = cat;
+    select.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = cat;
+    opt2.textContent = cat;
+    filter.appendChild(opt2);
+  });
+}
+
+function renderCategoryList() {
+  const list = document.getElementById("categoryList");
+  list.innerHTML = "";
+
+  categories.forEach(cat => {
+    const li = document.createElement("li");
+    li.style.marginBottom = "8px";
+
+    li.innerHTML = `
+      ${cat}
+      <button class="btn-secondary" data-action="rename" data-cat="${cat}" style="margin-left:10px;">Renommer</button>
+      <button class="btn-secondary danger" data-action="delete" data-cat="${cat}" style="margin-left:6px;">Supprimer</button>
+    `;
+
+    list.appendChild(li);
+  });
+
+  list.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cat = btn.getAttribute("data-cat");
+      const action = btn.getAttribute("data-action");
+
+      if (action === "delete") {
+        const used = stock.some(item => item.category === cat);
+        if (used) {
+          alert("Impossible de supprimer : cette catégorie est utilisée.");
+          return;
+        }
+        categories = categories.filter(c => c !== cat);
+      }
+
+      if (action === "rename") {
+        const newName = prompt("Nouveau nom :", cat);
+        if (!newName) return;
+        if (categories.includes(newName) && newName !== cat) {
+          alert("Cette catégorie existe déjà.");
+          return;
+        }
+        categories = categories.map(c => c === cat ? newName : c);
+        stock = stock.map(item => item.category === cat ? { ...item, category: newName } : item);
+        sales = sales.map(sale => sale.category === cat ? { ...sale, category: newName } : sale);
+      }
+
+      saveData();
+      renderCategoryOptions();
+      renderCategoryList();
+      refreshUI();
+    });
+  });
+}
+
+/* -----------------------------------------------------------
+   🔧 6. Stock
+----------------------------------------------------------- */
+const stockForm = document.getElementById("stockForm");
+const stockTableBody = document.querySelector("#stockTable tbody");
+const stockSearch = document.getElementById("stockSearch");
+const stockFilterCategory = document.getElementById("stockFilterCategory");
+const stockFilterCondition = document.getElementById("stockFilterCondition");
+const stockFilterLow = document.getElementById("stockFilterLow");
+const itemPhotoInput = document.getElementById("itemPhoto");
+
+let stockSort = { key: null, dir: 1 };
+
+stockForm.addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const category = document.getElementById("itemCategory").value;
+  const type = document.getElementById("itemType").value.trim();
+  const material = document.getElementById("itemMaterial").value;
+  const condition = document.getElementById("itemCondition").value;
+  const price = parseFloat(document.getElementById("itemPrice").value);
+  const quantity = parseInt(document.getElementById("itemQuantity").value);
+  const note = document.getElementById("itemNote").value.trim();
+
+  if (!type || quantity <= 0 || price < 0) return;
+
+  let photoBase64 = "";
+  if (itemPhotoInput.files && itemPhotoInput.files[0]) {
+    photoBase64 = await fileToBase64(itemPhotoInput.files[0]);
+  }
+
+  stock.push({
+    id: Date.now().toString(),
+    category,
+    type,
+    material,
+    condition,
+    price,
+    quantity,
+    note,
+    photo: photoBase64
+  });
+
+  saveData();
+  stockForm.reset();
+  refreshUI();
+});
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function matchesSearch(item, search) {
+  if (!search) return true;
+  const s = search.toLowerCase();
+  const fields = [
+    item.category,
+    item.type,
+    item.material || "",
+    item.condition,
+    item.price.toString(),
+    item.quantity.toString(),
+    item.note || ""
+  ].join(" ").toLowerCase();
+  return s.split(" ").every(word => fields.includes(word));
+}
+
+function renderStockTable() {
+  const search = stockSearch.value.toLowerCase();
+  const catFilter = stockFilterCategory.value;
+  const condFilter = stockFilterCondition.value;
+  const lowFilter = stockFilterLow.value;
+
+  let rows = stock.filter(item => {
+    if (!matchesSearch(item, search)) return false;
+    if (catFilter && item.category !== catFilter) return false;
+    if (condFilter && item.condition !== condFilter) return false;
+    if (lowFilter === "low" && !(item.quantity > 0 && item.quantity <= 3)) return false;
+    return true;
+  });
+
+  if (stockSort.key) {
+    rows.sort((a, b) => {
+      const k = stockSort.key;
+      let va = a[k];
+      let vb = b[k];
+      if (typeof va === "string") va = va.toLowerCase();
+      if (typeof vb === "string") vb = vb.toLowerCase();
+      if (va < vb) return -1 * stockSort.dir;
+      if (va > vb) return 1 * stockSort.dir;
+      return 0;
+    });
+  }
+
+  stockTableBody.innerHTML = "";
+
+  rows.forEach(item => {
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${item.category}</td>
+      <td>${item.type}</td>
+      <td>${item.material || "-"}</td>
+      <td>${item.condition}</td>
+      <td>${item.price.toFixed(2)}</td>
+      <td>${item.quantity}</td>
+      <td>${item.note ? "📝" : ""}</td>
+      <td>${item.photo ? `<img src="${item.photo}" class="photo-thumb" data-id="${item.id}">` : ""}</td>
+      <td>
+        <button class="btn-secondary" data-action="minus" data-id="${item.id}">-1</button>
+        <button class="btn-secondary" data-action="plus" data-id="${item.id}">+1</button>
+        <button class="btn-secondary" data-action="edit" data-id="${item.id}">Modifier</button>
+        <button class="btn-secondary danger" data-action="delete" data-id="${item.id}">Suppr.</button>
+      </td>
+    `;
+
+    stockTableBody.appendChild(tr);
+  });
+
+  stockTableBody.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-id");
+      const action = btn.getAttribute("data-action");
+      const item = stock.find(s => s.id === id);
+      if (!item) return;
+
+      if (action === "minus" && item.quantity > 0) item.quantity--;
+      if (action === "plus") item.quantity++;
+      if (action === "delete") {
+        if (confirm("Supprimer cet article ?")) {
+          stock = stock.filter(s => s.id !== id);
+        }
+      }
+      if (action === "edit") {
+        const newCategory = prompt("Catégorie :", item.category) ?? item.category;
+        const newType = prompt("Type / modèle :", item.type) ?? item.type;
+        const newMaterial = prompt("Matière (acier/alu ou vide) :", item.material || "") ?? item.material;
+        const newCondition = prompt("État (bon/abime/hs) :", item.condition) ?? item.condition;
+        const newPriceStr = prompt("Prix (€) :", item.price.toString());
+        const newQtyStr = prompt("Quantité :", item.quantity.toString());
+        const newNote = prompt("Note :", item.note || "") ?? item.note;
+
+        const newPrice = parseFloat(newPriceStr);
+        const newQty = parseInt(newQtyStr);
+
+        if (!newType || isNaN(newPrice) || isNaN(newQty) || newQty < 0 || newPrice < 0) {
+          alert("Valeurs invalides.");
+        } else {
+          item.category = newCategory.trim() || item.category;
+          item.type = newType.trim();
+          item.material = (newMaterial || "").trim();
+          item.condition = newCondition.trim() || item.condition;
+          item.price = newPrice;
+          item.quantity = newQty;
+          item.note = (newNote || "").trim();
+        }
+      }
+
+      saveData();
+      refreshUI();
+    });
+  });
+
+  stockTableBody.querySelectorAll(".photo-thumb").forEach(img => {
+    img.addEventListener("click", () => {
+      const id = img.getAttribute("data-id");
+      const item = stock.find(s => s.id === id);
+      if (!item || !item.photo) return;
+      window.open(item.photo, "_blank");
+    });
+  });
+}
+
+stockSearch.addEventListener("input", renderStockTable);
+stockFilterCategory.addEventListener("change", renderStockTable);
+stockFilterCondition.addEventListener("change", renderStockTable);
+stockFilterLow.addEventListener("change", renderStockTable);
+
+/* -----------------------------------------------------------
+   🔧 7. Ventes
+----------------------------------------------------------- */
+const saleForm = document.getElementById("saleForm");
+const saleItemSelect = document.getElementById("saleItem");
+const salesTableBody = document.querySelector("#salesTable tbody");
+const historyTableBody = document.querySelector("#historyTable tbody");
+
+let salesSort = { key: null, dir: 1 };
+let historySort = { key: null, dir: 1 };
+
+function renderSaleItemOptions() {
+  saleItemSelect.innerHTML = "";
+
+  const def = document.createElement("option");
+  def.value = "";
+  def.textContent = "Choisir un article";
+  saleItemSelect.appendChild(def);
+
+  stock.forEach(item => {
+    if (item.quantity > 0) {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = `${item.category} - ${item.type} (x${item.quantity})`;
+      saleItemSelect.appendChild(opt);
+    }
+  });
+}
+
+saleForm.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const client = document.getElementById("saleClient").value.trim() || "Client inconnu";
+  const itemId = document.getElementById("saleItem").value;
+  const quantity = parseInt(document.getElementById("saleQuantity").value);
+  const unitPrice = parseFloat(document.getElementById("salePrice").value);
+  const payment = document.getElementById("salePayment").value;
+
+  if (!itemId || quantity <= 0 || unitPrice <= 0) return;
+
+  const item = stock.find(s => s.id === itemId);
+  if (!item || item.quantity < quantity) {
+    alert("Stock insuffisant.");
+    return;
+  }
+
+  const total = quantity * unitPrice;
+  const date = new Date().toISOString();
+
+  sales.push({
+    id: Date.now().toString(),
+    date,
+    client,
+    itemId,
+    itemLabel: item.type,
+    category: item.category,
+    quantity,
+    unitPrice,
+    total,
+    payment
+  });
+
+  item.quantity -= quantity;
+
+  saveData();
+  saleForm.reset();
+  refreshUI();
+});
+
+function deleteSaleAndRestoreStock(saleId) {
+  const sale = sales.find(s => s.id === saleId);
+  if (!sale) return;
+
+  const item = stock.find(i => i.id === sale.itemId);
+  if (item) {
+    item.quantity += sale.quantity;
+  } else {
+    stock.push({
+      id: sale.itemId,
+      category: sale.category,
+      type: sale.itemLabel,
+      material: "",
+      condition: "bon",
+      price: sale.unitPrice,
+      quantity: sale.quantity,
+      note: "",
+      photo: ""
+    });
+  }
+
+  sales = sales.filter(s => s.id !== saleId);
+  saveData();
+  refreshUI();
+}
+
+function renderSalesTables() {
+  salesTableBody.innerHTML = "";
+  historyTableBody.innerHTML = "";
+
+  let lastSales = [...sales].slice(-10).reverse();
+
+  if (salesSort.key) {
+    lastSales.sort((a, b) => {
+      const k = salesSort.key;
+      let va = a[k];
+      let vb = b[k];
+      if (typeof va === "string") va = va.toLowerCase();
+      if (typeof vb === "string") vb = vb.toLowerCase();
+      if (va < vb) return -1 * salesSort.dir;
+      if (va > vb) return 1 * salesSort.dir;
+      return 0;
+    });
+  }
+
+  lastSales.forEach(sale => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${formatDateTime(sale.date)}</td>
+      <td>${sale.client}</td>
+      <td>${sale.itemLabel}</td>
+      <td>${sale.quantity}</td>
+      <td>${sale.unitPrice.toFixed(2)}</td>
+      <td>${sale.total.toFixed(2)}</td>
+      <td>${sale.payment}</td>
+      <td><button class="btn-secondary danger" data-id="${sale.id}">Suppr.</button></td>
+    `;
+    salesTableBody.appendChild(tr);
+  });
+
+  salesTableBody.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-id");
+      if (confirm("Supprimer cette vente et réajuster le stock ?")) {
+        deleteSaleAndRestoreStock(id);
+      }
+    });
+  });
+
+  let filteredHistory = filterHistoryByDate(sales);
+
+  if (historySort.key) {
+    filteredHistory.sort((a, b) => {
+      const k = historySort.key;
+      let va = a[k];
+      let vb = b[k];
+      if (typeof va === "string") va = va.toLowerCase();
+      if (typeof vb === "string") vb = vb.toLowerCase();
+      if (va < vb) return -1 * historySort.dir;
+      if (va > vb) return 1 * historySort.dir;
+      return 0;
+    });
+  }
+
+  let totalHistory = 0;
+  filteredHistory.forEach(sale => {
+    total
+    totalHistory += sale.total;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${formatDateTime(sale.date)}</td>
+      <td>${sale.client}</td>
+      <td>${sale.itemLabel}</td>
+      <td>${sale.category}</td>
+      <td>${sale.quantity}</td>
+      <td>${sale.total.toFixed(2)}</td>
+      <td><button class="btn-secondary danger" data-id="${sale.id}">Suppr.</button></td>
+    `;
+    historyTableBody.appendChild(tr);
+  });
+
+  document.getElementById("historyTotalSales").textContent = totalHistory.toFixed(2) + " €";
+  document.getElementById("historyTotalSalesCount").textContent = filteredHistory.length;
+
+  historyTableBody.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-id");
+      if (confirm("Supprimer cette vente et réajuster le stock ?")) {
+        deleteSaleAndRestoreStock(id);
+      }
+    });
+  });
+}
+
+/* -----------------------------------------------------------
+   🔧 8. Filtre historique par date
+----------------------------------------------------------- */
+const historyDatePreset = document.getElementById("historyDatePreset");
+const historyDateFrom = document.getElementById("historyDateFrom");
+const historyDateTo = document.getElementById("historyDateTo");
+const historyFilterBtn = document.getElementById("historyFilterBtn");
+
+function filterHistoryByDate(list) {
+  const preset = historyDatePreset.value;
+  let from = historyDateFrom.value ? new Date(historyDateFrom.value) : null;
+  let to = historyDateTo.value ? new Date(historyDateTo.value) : null;
+
+  const now = new Date();
+
+  if (preset === "today") {
+    from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  } else if (preset === "week") {
+    const day = now.getDay() || 7;
+    from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (day - 1));
+    to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  } else if (preset === "month") {
+    from = new Date(now.getFullYear(), now.getMonth(), 1);
+    to = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  } else if (preset === "all") {
+    return list;
+  }
+
+  return list.filter(sale => {
+    const d = new Date(sale.date);
+    if (from && d < from) return false;
+    if (to && d >= to) return false;
+    return true;
+  });
+}
+
+historyFilterBtn.addEventListener("click", renderSalesTables);
+
+historyDatePreset.addEventListener("change", () => {
+  if (historyDatePreset.value !== "custom") {
+    historyDateFrom.value = "";
+    historyDateTo.value = "";
+  }
+});
+
+/* -----------------------------------------------------------
+   🔧 9. Dashboard
+----------------------------------------------------------- */
+function updateDashboard() {
+  const bottleItems = stock.filter(s => s.category === "bouteille");
+  const extItems = stock.filter(s => s.category === "extincteur");
+
+  const bottleCount = bottleItems.reduce((sum, i) => sum + i.quantity, 0);
+  const extCount = extItems.reduce((sum, i) => sum + i.quantity, 0);
+
+  const bottleValue = bottleItems.reduce((sum, i) => sum + i.quantity * i.price, 0);
+  const extValue = extItems.reduce((sum, i) => sum + i.quantity * i.price, 0);
+
+  document.getElementById("bottleCount").textContent = bottleCount;
+  document.getElementById("extCount").textContent = extCount;
+  document.getElementById("bottleValue").textContent = bottleValue.toFixed(2) + " €";
+  document.getElementById("extValue").textContent = extValue.toFixed(2) + " €";
+
+  const todayStr = new Date().toISOString().slice(0,10);
+  const todaySales = sales.filter(s => s.date.slice(0,10) === todayStr);
+  const todayTotal = todaySales.reduce((sum, s) => sum + s.total, 0);
+
+  document.getElementById("todaySales").textContent = todayTotal.toFixed(2) + " €";
+  document.getElementById("todaySalesCount").textContent = todaySales.length;
+
+  const totalSales = sales.reduce((sum, s) => sum + s.total, 0);
+  document.getElementById("totalSales").textContent = totalSales.toFixed(2) + " €";
+  document.getElementById("totalSalesCount").textContent = sales.length;
+
+  const alertsList = document.getElementById("alertsList");
+  alertsList.innerHTML = "";
+
+  const lowStock = stock.filter(i => i.quantity > 0 && i.quantity <= 3);
+  lowStock.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = `Stock faible : ${item.category} ${item.type} (x${item.quantity})`;
+    alertsList.appendChild(li);
+  });
+
+  if (lowStock.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "Aucune alerte.";
+    alertsList.appendChild(li);
+  }
+
+  // METALS DASHBOARD
+  const metalsDashboard = document.getElementById("metalsDashboard");
+  metalsDashboard.innerHTML = "";
+  metals.forEach(m => {
+    const div = document.createElement("div");
+    div.className = "metal-card";
+    div.innerHTML = `
+      <div class="metal-name">${m.name}</div>
+      <div class="metal-value">${m.price.toFixed(2)} €/kg</div>
+    `;
+    metalsDashboard.appendChild(div);
+  });
+}
+
+/* -----------------------------------------------------------
+   🔧 10. Métaux
+----------------------------------------------------------- */
+const metalsTableBody = document.querySelector("#metalsTable tbody");
+const newMetalNameInput = document.getElementById("newMetalName");
+const newMetalPriceInput = document.getElementById("newMetalPrice");
+const btnAddMetal = document.getElementById("btnAddMetal");
+
+function renderMetalsTable() {
+  metalsTableBody.innerHTML = "";
+
+  metals.forEach(m => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${m.name}</td>
+      <td>${m.price.toFixed(2)}</td>
+      <td>
+        <button class="btn-secondary" data-action="edit" data-id="${m.id}">Modifier</button>
+        <button class="btn-secondary danger" data-action="delete" data-id="${m.id}">Supprimer</button>
+      </td>
+    `;
+    metalsTableBody.appendChild(tr);
+  });
+
+  metalsTableBody.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-id");
+      const action = btn.getAttribute("data-action");
+      const metal = metals.find(m => m.id === id);
+      if (!metal) return;
+
+      if (action === "delete") {
+        if (!confirm(`Supprimer le métal "${metal.name}" ?`)) return;
+        metals = metals.filter(m => m.id !== id);
+      }
+
+      if (action === "edit") {
+        const newName = prompt("Nom du métal :", metal.name);
+        if (!newName) return;
+        const newPriceStr = prompt("Prix €/kg :", metal.price.toString());
+        const newPrice = parseFloat(newPriceStr);
+        if (isNaN(newPrice) || newPrice < 0) {
+          alert("Prix invalide.");
+          return;
+        }
+        metal.name = newName.trim();
+        metal.price = newPrice;
+      }
+
+      saveData();
+      refreshUI();
+    });
+  });
+}
+
+btnAddMetal.addEventListener("click", () => {
+  const name = newMetalNameInput.value.trim();
+  const price = parseFloat(newMetalPriceInput.value);
+
+  if (!name) {
+    alert("Nom du métal obligatoire.");
+    return;
+  }
+  if (isNaN(price) || price < 0) {
+    alert("Prix invalide.");
+    return;
+  }
+
+  metals.push({
+    id: Date.now().toString(),
+    name,
+    price
+  });
+
+  newMetalNameInput.value = "";
+  newMetalPriceInput.value = "";
+  saveData();
+  refreshUI();
+});
+
+/* -----------------------------------------------------------
+   🔧 11. Export CSV
+----------------------------------------------------------- */
+function exportCSV(filename, rows) {
+  const csvContent = rows.map(r => r.map(v => `"${(v ?? "").toString().replace(/"/g, '""')}"`).join(";")).join("\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("btnExportStock").addEventListener("click", () => {
+  const rows = [["ID","Catégorie","Type","Matière","État","Prix","Quantité","Note"]];
+  stock.forEach(i => {
+    rows.push([i.id, i.category, i.type, i.material || "", i.condition, i.price, i.quantity, i.note || ""]);
+  });
+  exportCSV("stock.csv", rows);
+});
+
+document.getElementById("btnExportSales").addEventListener("click", () => {
+  const rows = [["ID","Date","Client","Article","Catégorie","Quantité","PU","Total","Paiement"]];
+  sales.forEach(s => {
+    rows.push([s.id, s.date, s.client, s.itemLabel, s.category, s.quantity, s.unitPrice, s.total, s.payment]);
+  });
+  exportCSV("ventes.csv", rows);
+});
+
+document.getElementById("btnExportAll").addEventListener("click", () => {
+  const rows = [["Type","ID","Champ1","Champ2","Champ3","Champ4","Champ5","Champ6","Champ7","Champ8"]];
+  stock.forEach(i => {
+    rows.push(["stock", i.id, i.category, i.type, i.material || "", i.condition, i.price, i.quantity, i.note || "", ""]);
+  });
+  sales.forEach(s => {
+    rows.push(["vente", s.id, s.date, s.client, s.itemLabel, s.category, s.quantity, s.unitPrice, s.total, s.payment]);
+  });
+  metals.forEach(m => {
+    rows.push(["metal", m.id, m.name, m.price, "", "", "", "", "", ""]);
+  });
+  exportCSV("tout.csv", rows);
+});
+
+/* -----------------------------------------------------------
+   🔧 12. Sauvegarde / restauration JSON
+----------------------------------------------------------- */
+document.getElementById("btnSaveJson").addEventListener("click", () => {
+  const data = { stock, sales, categories, metals };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "revente_data.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+const restoreInput = document.getElementById("restoreInput");
+document.getElementById("btnRestoreJson").addEventListener("click", () => {
+  restoreInput.click();
+});
+
+restoreInput.addEventListener("change", () => {
+  const file = restoreInput.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      stock = Array.isArray(data.stock) ? data.stock : [];
+      sales = Array.isArray(data.sales) ? data.sales : [];
+      categories = Array.isArray(data.categories) ? data.categories : [];
+      metals = Array.isArray(data.metals) ? data.metals : [];
+
+      if (categories.length === 0) categories = ["bouteille","extincteur"];
+      if (metals.length === 0) {
+        metals = [
+          { id: "steel", name: "Acier", price: 0.16 },
+          { id: "aluminum", name: "Aluminium", price: 1.51 }
+        ];
+      }
+
+      saveData();
+      refreshUI();
+      alert("Données restaurées.");
+    } catch (err) {
+      alert("Fichier invalide.");
+    }
+  };
+  reader.readAsText(file);
+});
+
+/* -----------------------------------------------------------
+   🔧 13. Réinitialisation
+----------------------------------------------------------- */
+document.getElementById("btnResetApp").addEventListener("click", () => {
+  if (!confirm("Réinitialiser l’application ? Toutes les données seront perdues.")) return;
+  stock = [];
+  sales = [];
+  categories = ["bouteille","extincteur"];
+  metals = [
+    { id: "steel", name: "Acier", price: 0.16 },
+    { id: "aluminum", name: "Aluminium", price: 1.51 }
+  ];
+  saveData();
+  refreshUI();
+});
+
+/* -----------------------------------------------------------
+   🔧 14. Helpers & refresh global
+----------------------------------------------------------- */
+function formatDateTime(iso) {
+  const d = new Date(iso);
+  const date = d.toLocaleDateString();
+  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return `${date} ${time}`;
+}
+
+function refreshUI() {
+  renderCategoryOptions();
+  renderCategoryList();
+  renderStockTable();
+  renderSaleItemOptions();
+  renderSalesTables();
+  renderMetalsTable();
+  updateDashboard();
+}
+
+/* -----------------------------------------------------------
+   🔧 15. Initialisation
+----------------------------------------------------------- */
+document.addEventListener("DOMContentLoaded", () => {
+  loadData();
+  refreshUI();
+});
+</script>
+</body>
+</html>
+
